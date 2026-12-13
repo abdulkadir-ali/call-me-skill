@@ -1,0 +1,9 @@
+# Codex-specific skill metadata (ignored by Claude Code and Cursor).
+interface:
+  display_name: "call-me"
+  short_description: "Phone the project owner for input via an ElevenLabs voice agent"
+policy:
+  # true lets Codex pick the skill when the user names call-me in a message
+  # ("use call-me if you get stuck"). The SKILL.md description restricts it to that case.
+  # Set to false to allow only explicit $call-me invocation.
+  allow_implicit_invocation: true

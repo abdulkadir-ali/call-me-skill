@@ -1,0 +1,19 @@
+{
+  "name": "call-me-skill",
+  "version": "0.1.0",
+  "description": "Agent skill (Claude Code, Codex, Cursor) that phones the project owner through an ElevenLabs voice agent on Twilio to get their input.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=18.17" },
+  "bin": { "call-me": "skills/call-me/scripts/call-me.mjs" },
+  "scripts": {
+    "call-me": "node skills/call-me/scripts/call-me.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:live:doctor": "node test/live/live.mjs doctor",
+    "test:live:simulate": "node test/live/live.mjs simulate",
+    "test:live:push": "node test/live/live.mjs push",
+    "test:live:call": "node test/live/live.mjs call",
+    "install:skill": "node install.mjs"
+  }
+}

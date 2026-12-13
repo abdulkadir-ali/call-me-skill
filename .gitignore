@@ -1,0 +1,20 @@
+# Dependencies / build output
+node_modules/
+output/
+*.tmp
+
+# Secrets and local config: never commit
+.mcp.json
+.env
+.env.*
+*.env
+config.json
+!skills/call-me/config.example.json
+last-call.json
+twilio.env
+
+# Editor / OS / local agent settings
+.DS_Store
+.claude/settings.local.json
+.vscode/
+.idea/

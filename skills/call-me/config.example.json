@@ -1,0 +1,7 @@
+{
+  "elevenlabsApiKey": "sk_...your ElevenLabs API key...",
+  "toNumber": "+919876543210",
+  "agentId": "filled in by setup",
+  "phoneNumberId": "filled in by setup",
+  "timeoutSecs": 300
+}
