@@ -126,6 +126,34 @@ test('ask reports no_answer when the owner gave no answer', async () => {
   assert.equal(exitCodeFor(res), 2);
 });
 
+test('successful call with an empty answer field falls back to the summary', async () => {
+  // Seen live: the owner answered "Yes", call_successful was "success", but data collection left answer null.
+  const cfg = baseConfig(tempDir());
+  const conv = doneConversation(null);
+  conv.transcript[1].message = 'Yes.';
+  conv.analysis.call_successful = 'success';
+  conv.analysis.transcript_summary = 'The owner confirmed they can hear clearly.';
+  const res = await ask(cfg, 'Can you hear me?', {}, depsFor(fakeClient({ conversations: [conv] })));
+  assert.equal(res.status, 'answered');
+  assert.equal(res.answer, 'The owner confirmed they can hear clearly.');
+  assert.equal(res.answer_source, 'summary');
+  assert.equal(exitCodeFor(res), 0);
+});
+
+test('extracted answers are marked as extracted', async () => {
+  const cfg = baseConfig(tempDir());
+  const res = await ask(cfg, 'Ok?', {}, depsFor(fakeClient({ conversations: [doneConversation('Yes')] })));
+  assert.equal(res.answer_source, 'extracted');
+});
+
+test('summary fallback is not used when the owner asked for a call back', async () => {
+  const cfg = baseConfig(tempDir());
+  const conv = doneConversation(null, { call_back_later: { value: true } });
+  conv.analysis.call_successful = 'success';
+  const res = await ask(cfg, 'Ok?', {}, depsFor(fakeClient({ conversations: [conv] })));
+  assert.equal(res.status, 'call_back_later');
+});
+
 test('ask reports call_back_later', async () => {
   const cfg = baseConfig(tempDir());
   const conv = doneConversation(null, { call_back_later: { value: true } });

@@ -216,8 +216,18 @@ export function formatConversation(conv) {
   const analysis = conv.analysis || {};
   const dc = analysis.data_collection_results || {};
   const value = dc.answer?.value;
-  const answer = value === undefined || value === null || String(value).trim() === '' ? null : String(value).trim();
+  let answer = value === undefined || value === null || String(value).trim() === '' ? null : String(value).trim();
+  let answerSource = answer ? 'extracted' : null;
   const callBack = dc.call_back_later?.value === true || dc.call_back_later?.value === 'true';
+  const transcript = (conv.transcript || []).filter((t) => t.message).map((t) => ({ role: t.role, message: t.message }));
+  // The analysis LLM sometimes leaves `answer` empty even though the owner answered (seen live with a
+  // plain yes/no test question). If ElevenLabs judged the call successful and the owner spoke, fall
+  // back to the summary and mark it so the caller checks the transcript.
+  if (!answer && !callBack && conv.status === 'done' && analysis.call_successful === 'success'
+      && transcript.some((t) => t.role === 'user' && t.message.trim()) && analysis.transcript_summary) {
+    answer = String(analysis.transcript_summary).trim();
+    answerSource = 'summary';
+  }
   let status;
   if (conv.status === 'failed') status = 'failed';
   else if (conv.status !== 'done') status = 'pending';
@@ -226,13 +236,14 @@ export function formatConversation(conv) {
   return {
     status,
     answer,
+    answer_source: answerSource,
     conversation_id: conv.conversation_id,
     call_status: conv.status,
     call_successful: analysis.call_successful ?? null,
     summary: analysis.transcript_summary ?? null,
     termination_reason: conv.metadata?.termination_reason ?? null,
     duration_secs: conv.metadata?.call_duration_secs ?? null,
-    transcript: (conv.transcript || []).filter((t) => t.message).map((t) => ({ role: t.role, message: t.message })),
+    transcript,
   };
 }
 

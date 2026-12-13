@@ -106,6 +106,9 @@ function printCallResult(res, json) {
     failed: 'next: the call failed. Tell the user; run "call-me doctor" to diagnose.',
   }[res.status];
   if (next) lines.push(next);
+  if (res.status === 'answered' && res.answer_source === 'summary') {
+    lines.push('note: the answer field was not extracted; "answer" is the call summary. Read the transcript for the exact words.');
+  }
   console.log(lines.join('\n'));
 }
 
