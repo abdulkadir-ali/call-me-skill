@@ -68,7 +68,7 @@ export const DATA_COLLECTION = {
   answer: {
     type: 'string',
     description:
-      "The owner's final answer or decision to the question, as confirmed on the call, written IN ENGLISH (translate it if the conversation was in another language) as a short instruction the coding assistant can act on. Empty if they gave no answer.",
+      "Whatever the owner answered to the question the agent asked at the start of the call, as confirmed on the call, written IN ENGLISH (translate it if the conversation was in another language) as a short, self-contained statement. Any answer counts: a short yes or no, a choice between options, a confirmation, feedback, or a test or non-technical question. Include enough of the question for the answer to make sense on its own (for example \"Yes, they can hear clearly; no changes wanted\"). Leave it empty ONLY if the owner gave no answer at all.",
   },
   call_back_later: {
     type: 'boolean',
